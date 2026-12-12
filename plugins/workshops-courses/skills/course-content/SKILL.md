@@ -123,14 +123,30 @@ all, and update the German files whenever the English ones change.
 
 ### Markdown renderer
 
-The eClassroom renders `body.md`, `hint.md` and `bonus.md` with [Earmark](https://earmark.hexdocs.pm/readme.html),
-the Elixir Markdown parser. Earmark treats a matched pair of block-level HTML tags (e.g. `<details>...</details>`)
-as a single **verbatim** node: it does not parse Markdown (code fences, inline code, bold, …) nested inside raw HTML.
+The eClassroom renders `body.md`, `hint.md`, `bonus.md` and `trainer_hint.md` with [MDEx](https://hexdocs.pm/mdex)
+(`PlatformWeb.Helpers.Markdown.Engine`). HTML is passed through.
 
-- Do not use `<details>`/`<summary>` or any other raw-HTML wrapping in `body.md`, `hint.md` or `bonus.md`.
-  Formatted content inside renders as flat, unstyled text in the eClassroom (confirmed live).
-- If someone explicitly asks for a collapsible section, explain this limitation and suggest plain Markdown instead.
-- Existing tasks may still contain `<details>` blocks; replace them when you touch the task.
+A raw HTML block ends at the next blank line. Markdown after that blank line is rendered, including inside
+`<details>`. Without a blank line, the following Markdown stays literal text.
+
+```html
+<details>
+<summary>Hint</summary>
+
+**This is rendered.**
+
+</details>
+```
+
+```html
+<details>
+<summary>Hint</summary>
+**This stays literal.**
+</details>
+```
+
+Hints stay one block per step, separated by `---`. Use `<details>` only when a hint should start collapsed,
+and leave a blank line after `</summary>`.
 
 ### Inline code highlighting
 
@@ -294,6 +310,6 @@ The classroom shows a GitHub compare from the previous task's tag, or from the l
 - [ ] Steps have bold headings, are separated by `---` and easy to follow
 - [ ] Hints follow the order of the steps and contain working code
 - [ ] Code blocks have a language, inline code has a `{:lang}` marker
-- [ ] No `<details>`/`<summary>` or other raw HTML in body, hint or bonus
+- [ ] Raw HTML that wraps Markdown has a blank line after the opening tag
 - [ ] Images have alt text and are optimized
 - [ ] Trainer notes cover common issues
