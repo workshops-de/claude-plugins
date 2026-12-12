@@ -1,6 +1,6 @@
 ---
 name: course-content
-description: "Rules for workshops.de course content: lesson folders under lessons/, lesson.yml (Slidev or Google Slides), stepped task folders, task.yml, body.md, hint.md, bonus.md, trainer_hint.md and German *.de.md translations. Use when creating or editing lessons or tasks in a workshops.de slide repository."
+description: "Rules for workshops.de course content: lesson folders under lessons/, lesson.yml (Slidev, Google Slides, or an uploaded PDF), stepped task folders, task.yml, body.md, hint.md, bonus.md, trainer_hint.md and German *.de.md translations. Use when creating or editing lessons or tasks in a workshops.de slide repository."
 ---
 
 ## Lesson Structure
@@ -8,10 +8,11 @@ description: "Rules for workshops.de course content: lesson folders under lesson
 Each lesson is a folder in `/lessons/` with a two-digit prefix for ordering (e.g., `03-angular-services-http`).
 Lessons count up by one (`01`, `02`, `03` …); tasks use stepped numbers (see below).
 
-A lesson has slides in one of two forms, set by `slides_type` in `lesson.yml`:
+A lesson has slides in one of three forms, set by `slides_type` in `lesson.yml`:
 
 - **`slidev`**: the slides live in the repository, with an entry file named like the folder
 - **`google_slides`**: the slides live in Google Slides (`google_slide_id`); the folder has no slide files
+- **`pdf`**: the presentation is a PDF uploaded in the classroom. The folder has no slide files. The classroom stores `pdf_generation_enabled` as false, so a sync does not replace that PDF.
 
 ```
 lessons/
@@ -47,7 +48,7 @@ trainer: trainer@workshops.de
 github_code_url: https://github.com/org/repo
 git_tag_starting: main
 
-# Presentation type: "slidev" or "google_slides"
+# Presentation type: "slidev", "google_slides", or "pdf"
 slides_type: slidev
 
 # For Google Slides only
