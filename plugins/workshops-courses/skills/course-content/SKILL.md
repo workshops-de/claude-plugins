@@ -1,6 +1,6 @@
 ---
 name: course-content
-description: "Rules for workshops.de course content: lesson folders under lessons/, lesson.yml (Slidev, Google Slides, an uploaded PDF, or a public PDF URL), stepped task folders, task.yml, body.md, hint.md, bonus.md, trainer_hint.md and German *.de.md translations. Use when creating or editing lessons or tasks in a workshops.de slide repository."
+description: "Rules for workshops.de course content: lesson folders under lessons/, lesson.yml (Slidev, Google Slides, an uploaded PDF, or a PDF URL), stepped task folders, task.yml, body.md, hint.md, bonus.md, trainer_hint.md and German *.de.md translations. Use when creating or editing lessons or tasks in a workshops.de slide repository."
 ---
 
 ## Lesson Structure
@@ -13,7 +13,7 @@ A lesson has slides in one of four forms, set by `slides_type` in `lesson.yml`:
 - **`slidev`**: the slides live in the repository, with an entry file named like the folder
 - **`google_slides`**: the slides live in Google Slides (`google_slide_id`); the folder has no slide files
 - **`pdf`**: the presentation is a PDF uploaded in the classroom. The folder has no slide files. The classroom stores `pdf_generation_enabled` as false, so a sync does not replace that PDF.
-- **`pdf_url`**: the presentation is a public PDF address (`pdf_source_url`, optional `pdf_source_url_de`). The path must end in `.pdf`. A sync downloads that address again while `pdf_generation_enabled` is true. A missing `slides_type` key stores `google_slides`, which clears these addresses.
+- **`pdf_url`**: the presentation is a PDF address (`pdf_source_url`, optional `pdf_source_url_de`). The path must end in `.pdf`. A sync downloads that address again while `pdf_generation_enabled` is true. A GitHub address (`github.com`, `raw.githubusercontent.com`, or `api.github.com`) may point at a private repository; the server sends its GitHub token. Any other address must be reachable without a token. A missing `slides_type` key stores `google_slides`, which clears these addresses.
 
 ```
 lessons/
