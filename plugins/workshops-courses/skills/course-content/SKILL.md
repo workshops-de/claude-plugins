@@ -17,6 +17,7 @@ A lesson has slides in one of two forms, set by `slides_type` in `lesson.yml`:
 lessons/
 └── 01-example-lesson/
     ├── lesson.yml              # Lesson configuration (required)
+    ├── logo.png                # Optional PNG lesson logo (any slides_type)
     ├── 01-example-lesson.md    # Slidev entry point (only for slides_type: slidev)
     ├── slides/                 # 4-MAT topic files (only for slides_type: slidev)
     │   └── topic-name/
@@ -37,7 +38,9 @@ lessons/
 name: Lesson Title
 position: 1
 
-# Trainer (email or slug)
+# Email of the person shown on the lesson. Must match a trainer account
+# (Trainer.email or the linked user's email). An unknown or missing
+# email stores no trainer.
 trainer: trainer@workshops.de
 
 # Code repository (if the workshop has one)
@@ -50,7 +53,8 @@ slides_type: slidev
 # For Google Slides only
 # google_slide_id: "1NmeNH96Qj9jqwrHJ4axQEH7_1ptbkZPjQlLZ4jyWWg"
 
-# PDF sync
+# PDF sync. false skips importing and generating a PDF and is stored as false.
+# A missing key stores true.
 pdf_generation_enabled: true
 
 # Playground options
@@ -60,6 +64,8 @@ codesandbox_enabled: false
 # Status
 deprecated: false
 ```
+
+`logo.png` sits next to `lesson.yml`. The sync accepts PNG only. A missing file keeps the current classroom logo. There is no logo key in `lesson.yml`.
 
 ## Task Structure
 
@@ -271,6 +277,8 @@ This enables:
 - Code diffs between starting point and solution
 - StackBlitz playground with solution code
 - Easy navigation for trainers
+
+The classroom shows a GitHub compare from the previous task's tag, or from the lesson's `git_tag_starting` for the first task, to `git_tag_completed`, after the solution is unlocked for the event. There is no solution markdown field.
 
 ### Naming Convention
 
